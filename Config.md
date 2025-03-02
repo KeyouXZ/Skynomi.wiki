@@ -166,7 +166,7 @@ This document details the configuration settings for the shop system.
   "Shop Items": {
     "1": 100,
     "2": 200,
-    "3": 300
+    "3": 300,
   }
 }
 ```
