@@ -56,9 +56,16 @@ This will send 500 units of virtual currency to the player named "Keyou".
 **Description**: Displays a list of items available for purchase.
 
 **Usage**: 
-`/shop list`
+`/shop list [page]`
 
-This command will show a list of all items that can be bought, along with their prices.
+- `[page]`: The page number to view the available items.
+
+**Example:**
+```
+/shop list 2
+```
+
+This command will show a list of all items from page 2 that can be bought, along with their prices.
 
 ### `/shop buy`
 
