@@ -1,3 +1,5 @@
+[![.NET](https://github.com/KeyouXZ/Skynomi/actions/workflows/dotnet.yml/badge.svg)](https://github.com/KeyouXZ/Skynomi/actions/workflows/dotnet.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 # Skynomi - TShock Plugin Documentation
 
 ## Overview
@@ -11,22 +13,24 @@
 - **Rank Progression**: Players can rank up or down, unlocking perks.
 - **Admin Controls**: Easily manage player balances and settings.
 - **Custom Rewards**: Configure rewards for killing NPCs or bosses.
-- **Customizable Themes**: Toggle between simple and detailed UI for commands.
 - **Optional Death Penalties**: Adjustable currency loss on player death.
 - **Broadcast System**: Automated announcements for shop items.
 
 ## Commands
 
-### `/balance`
+### Skynomi
+
+#### `/balance`
 
 **Description**: Displays the player's current virtual currency balance.
 
-**Usage**: 
+**Usage**:
 `/balance [player]`
 
 - `[player]`: The name of the player you want to check their balance (Optional, defaults to yourself).
 
 **Example:**
+
 ```
 /balance
 /balance Keyou
@@ -34,7 +38,7 @@
 
 This command will return the amount of virtual currency the player currently has.
 
-### `/pay`
+#### `/pay`
 
 **Description**: Allows a player to send virtual currency to another player.
 
@@ -45,29 +49,69 @@ This command will return the amount of virtual currency the player currently has
 - `<amount>`: The amount of money you want to send.
 
 **Example**:
+
 ```
 /pay Keyou 500
 ```
 
 This will send 500 units of virtual currency to the player named "Keyou".
 
-### `/shop list`
+
+#### `/admin setbal`
+
+**Description**: Sets the balance of a player.
+
+**Usage**:
+`/admin setbal <player> <amount>`
+
+- `<player>`: The name of the player whose balance you want to set.
+- `<amount>`: The new balance value for the player.
+
+**Example:**
+
+```
+/admin setbal Keyou 1000
+/admin setbal Keyou -500
+```
+
+#### `/listextension`
+
+**Description**: List all extensions
+
+**Usage**:
+`/listextension [name]`
+
+- `[name]`: The name of the extension you want to list.
+
+**Example:**
+
+```
+/listextension
+/listextension Shop
+```
+
+---
+
+### Shop Extension
+
+#### `/shop list`
 
 **Description**: Displays a list of items available for purchase.
 
-**Usage**: 
+**Usage**:
 `/shop list [page]`
 
 - `[page]`: The page number to view the available items.
 
 **Example:**
+
 ```
 /shop list 2
 ```
 
-This command will show a list of all items from page 2 that can be bought, along with their prices.
+This command will show a list of all items that can be bought, along with their prices.
 
-### `/shop buy`
+#### `/shop buy`
 
 **Description**: Allows a player to buy an item from the available list using virtual currency.
 
@@ -78,36 +122,54 @@ This command will show a list of all items from page 2 that can be bought, along
 - `[amount]`: The quantity of the item you want to purchase (optional, defaults to 1 if not specified).
 
 **Example:**
+
 ```
 /shop buy 4444 1
 ```
 
-### `/admin setbal`
-**Description**: Sets the balance of a player.
+---
 
-**Usage**:
-`/admin setbal <player> <amount>`
+### Rank System Extension
 
-- `<player>`: The name of the player whose balance you want to set.
-- `<amount>`: The new balance value for the player.
+#### `/rank up`
 
-**Example:**
-```
-/admin setbal Keyou 1000
-/admin setbal Keyou -500
-```
-
-### `/rank up`
 **Description**: Rank up to the next level
 
 **Usage**:
 `/rank up`
 
-### `/rank down`
+#### `/rank down`
+
 **Description**: Rank down to the previous level
 
 **Usage**:
 `/rank down`
+
+#### `/rankutils list`
+
+**Description**: List all available ranks
+
+**Usage**:
+`/rankutils list`
+
+### `/rankutils info`
+
+**Description**: Displays rank details
+
+**Usage**:
+`/rankutils info <rank>`
+
+- `<rank>`: The name of the rank you want to view
+
+**Example:**
+
+```
+/rankutils info Master
+```
+
+This command will display the details of the rank named "Master".
+
+---
 
 ## Permissions
 
@@ -117,16 +179,18 @@ Set up the following permissions to control access to the plugin features:
 |--------------------|---------------------------|
 | `/balance`         | `skynomi.balance`         |
 | `/pay`             | `skynomi.pay`             |
+| `/admin`           | `skynomi.admin`           |
+| `/admin setbal`    | `skynomi.admin.balance`   |
+| `/listextension`   | `skynomi.listextension`   |
 | `/shop`            | `skynomi.shop`            |
 | `/shop list`       | `skynomi.shop.list`       |
 | `/shop buy`        | `skynomi.shop.buy`        |
-| `/admin`           | `skynomi.admin`           |
-| `/admin setbal`    | `skynomi.admin.balance`   |
 | `/rank up`         | `skynomi.rank.up`         |
 | `/rank down`       | `skynomi.rank.down`       |
+| `/rankutils list`  | `skynomi.rank.list`       |
+| `/rankutils info`  | `skynomi.rank.info`       |
 
 ---
-
 
 ## Installation
 
@@ -142,26 +206,54 @@ See [Config Document](./Config.md) for this
 ## Changelog
 
 **Version 1.0.0** - Initial release
-- Added `balance` and `pay` commands
-- Basic economy system
-- Shop system
+
+- Added `balance` and `pay` commands.
+- Basic economy system.
+- Shop system.
 
 **Version 1.0.1**
-- Added `shop list` and `shop buy` commands
-- Added `admin setbal` command for admin
-- Added `rank`, `rank up`, `rank down` commands
-- Improve the economy system
-- Added rank system
-- Config file more readable
+
+- Added `shop list` and `shop buy` commands.
+- Added `admin setbal` command for admin.
+- Added `rank`, `rank up`, `rank down` commands.
+- Improve the economy system.
+- Added rank .
+- Config file more readable.
 - Added detailed configuration options for theme customization.
 - Bug fixes and optimizations.
 - Introduced rank system.
 
 **Version 1.0.2**
-- Added support for MySQL database
-- Added fallback mechanism for MySQL
+
+- Added support for MySQL database.
+- Added fallback mechanism for MySQL.
 - Added wiki for all configuration files.
 - Added `Ranks->{Name}->Permission` and `Use Parent for Rank` as configuration options in the rank system.
+- Database query fixes.
+- Bug fixes and optimizations.
+- Fix rank system `rank up` logic error.
+- Keep alive MySQL connection.
+- `/balance` command can be accessed directly from the console.
+- Added shop pagination
+
+**Version 1.1.0**
+
+- Add support for loading extensions from `ServerPlugins/`
+- Added platform detection for better compatibility.
+- Improved detailed NPC kill info display for `PC` users.
+- Implemented numerical abbreviation for currency (e.g., `1,000 → 1K`).
+- Fixed several bugs and stability issues.
+- Removed the `theme` option from the configuration for simplification.
+
+**Version 2.0.0**
+
+- Added `listextension` command to list all extensions.
+- The `shop system` and `rank system` are now standalone projects.
+- Improve the `loader` extension capability to support custom extensions.
+- Rank System: `v1.0.0` -> `v1.1.0`
+  - Added `Announce Rank Up` configuration
+  - Added `Enable Rank Down` configuration
+  - Added `rankutils info` & `rankutils list` commands
 
 ## License
 
