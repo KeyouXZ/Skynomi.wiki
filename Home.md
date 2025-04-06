@@ -1,4 +1,4 @@
-[![.NET](https://github.com/KeyouXZ/Skynomi/actions/workflows/dotnet.yml/badge.svg)](https://github.com/KeyouXZ/Skynomi/actions/workflows/dotnet.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![.NET](https://github.com/KeyouXZ/Skynomi/actions/workflows/dotnet.yml/badge.svg)](https://github.com/KeyouXZ/Skynomi/actions/workflows/dotnet.yml) [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
 # Skynomi - TShock Plugin Documentation
 
@@ -31,7 +31,7 @@
 
 **Example:**
 
-```
+```cmd
 /balance
 /balance Keyou
 ```
@@ -50,12 +50,11 @@ This command will return the amount of virtual currency the player currently has
 
 **Example**:
 
-```
+```cmd
 /pay Keyou 500
 ```
 
 This will send 500 units of virtual currency to the player named "Keyou".
-
 
 #### `/admin setbal`
 
@@ -69,7 +68,7 @@ This will send 500 units of virtual currency to the player named "Keyou".
 
 **Example:**
 
-```
+```cmd
 /admin setbal Keyou 1000
 /admin setbal Keyou -500
 ```
@@ -85,10 +84,19 @@ This will send 500 units of virtual currency to the player named "Keyou".
 
 **Example:**
 
-```
+```cmd
 /listextension
 /listextension Shop
 ```
+
+#### `/skynomi`
+
+**Description**: Skynomi commands.
+
+**Usage**:
+`/skynomi <help>`
+
+- `help`: Display help for Skynomi commands.
 
 ---
 
@@ -105,7 +113,7 @@ This will send 500 units of virtual currency to the player named "Keyou".
 
 **Example:**
 
-```
+```cmd
 /shop list 2
 ```
 
@@ -118,13 +126,29 @@ This command will show a list of all items that can be bought, along with their 
 **Usage**:
 `/shop buy <item> [amount]`
 
-- `<item>`: The name of the item you want to purchase.
+- `<item>`: The name or id of the item you want to purchase.
 - `[amount]`: The quantity of the item you want to purchase (optional, defaults to 1 if not specified).
 
 **Example:**
 
-```
+```cmd
 /shop buy 4444 1
+```
+
+#### `/shop sell`
+
+**Description**: Allows a player to sell an item back to the shop for virtual currency.
+
+**Usage**:
+`/shop sell <item> [amount]`
+
+- `<item>`: The name or id of the item you want to sell.
+- `[amount]`: The quantity of the item you want to sell (optional, defaults to 1 if not specified).
+
+**Example:**
+
+```cmd
+/shop sell 4444 1
 ```
 
 ---
@@ -163,7 +187,7 @@ This command will show a list of all items that can be bought, along with their 
 
 **Example:**
 
-```
+```cmd
 /rankutils info Master
 ```
 
@@ -182,9 +206,11 @@ Set up the following permissions to control access to the plugin features:
 | `/admin`           | `skynomi.admin`           |
 | `/admin setbal`    | `skynomi.admin.balance`   |
 | `/listextension`   | `skynomi.listextension`   |
+| `/skynomi`         | `skynomi.skynomi`         |
 | `/shop`            | `skynomi.shop`            |
 | `/shop list`       | `skynomi.shop.list`       |
 | `/shop buy`        | `skynomi.shop.buy`        |
+| `/shop sell`       | `skynomi.shop.sell`       |
 | `/rank up`         | `skynomi.rank.up`         |
 | `/rank down`       | `skynomi.rank.down`       |
 | `/rankutils list`  | `skynomi.rank.list`       |
@@ -255,6 +281,53 @@ See [Config Document](./Config.md) for this
   - Added `Enable Rank Down` configuration
   - Added `rankutils info` & `rankutils list` commands
 
+**Version 2.1.0**
+
+- Shop System: `v1.0.0` -> `v1.1.0`
+  - Added `shop sell` command to allow players to sell items back to the shop.
+  - Fix bug on `shop buy` and `shop sell` command working for amounts < 1.
+- Skynomi: `v2.0.0` -> `v2.1.0`
+  - Enhanced `CustomVoid` method to optionally return query results when `output` parameter is set to true.
+  - Use async methods and improve error handling in Database class
+  - Remove MySQL keep alive connection
+- Rank System: `v1.1.0` -> `v1.1.1`
+  - Fix prefix & suffix using `UpdateGroup` instead of setting it manually
+
+**Version 3.0.0**
+
+- Update to TShock 5.2.3
+- Skynomi: `v2.1.0` -> `v3.0.0`
+  - Change data type for balance (decimal -> long)
+  - Break: Using CacheManager to improve performance
+  - New Database configuration: `"Auto Save Interval (Seconds)"`
+  - Added `skynomi` command to manage the plugin
+  - Improved database query & skynomi performance
+  - Remove `CustomVoidAsync`, `CustomString`, `CustomStringAsync`, `CustomDecimal`, `CustomDecimalAsync`, `AddParamaters` and all related to async method from Database class
+  - Update version handling to use Version type instead of string
+- Shop System: `v1.1.0` -> `v1.1.1`
+  - Adjusted to be compatible with the latest version of Skynomi
+- Rank System: `v1.1.1` -> `v1.1.2`
+  - Adjusted to be compatible with the latest version of Skynomi
+  - Improve rank system performance & fix rank system configuration bug
+
+**Version 3.1.0**
+
+- Skynomi: `v3.0.0` -> `v3.1.0`
+  - New feature: EventManager for CacheManager
+  - New feature: Logger for Skynomi (General, Info, Warning, Error, Success)
+    - New Skynomi configuration: `"Log Path"`
+- Rank System: `v1.1.2` -> `v1.1.3`
+  - Bug fixed at creating group
+
+**Version 3.1.1**
+
+- Skynomi: `v3.1.0` -> `v3.1.1`
+  - Remove `{Utils.Messages.Name}` from log message
+- Shop System: `v1.1.2` -> `v1.2.0`
+  - Added `Prefix` option for item (requested by [@HikariiiSora](https://github.com/HikariiiSora))
+  - Shop items can be bought/sold under the name and id
+  - Shop list now has item names
+
 ## License
 
-This plugin is licensed under the [MIT License](https://opensource.org/licenses/MIT).
+This plugin is licensed under the [GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0.html).
