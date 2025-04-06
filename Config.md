@@ -87,6 +87,16 @@ This document details the configuration settings for the currency and reward sys
 | Description | Enables/disables rewards from friendly NPCs |
 | Default | false |
 
+## Others
+
+### Log Path
+
+| Field | Value |
+|-------|--------|
+| Type | String |
+| Description | Location of log files. Leave blank to disable logging |
+| Default | "tshock/Skynomi/logs" |
+
 ## Example Configuration
 
 ```json
@@ -99,7 +109,8 @@ This document details the configuration settings for the currency and reward sys
   "NPC Reward": "{hp}/4*1.2",
   "Drop on Death": 0.5,
   "Reward From Statue": false,
-  "Reward From Friendly NPC": false
+  "Reward From Friendly NPC": false,
+  "Log Path": "tshock/Skynomi/logs"
 }
 ```
 
@@ -164,12 +175,18 @@ This document details the configuration settings for the shop system.
 
 ```json
 "Shop Items": {
-    "itemID": price
+    "itemID": {
+        "Prefix": number,
+        "Buy Price": number,
+        "Sell Price": number
+    }
 }
 ```
 
 - `itemID`: String or number representing the unique identifier for the item
-- `price`: Number representing the cost of the item in the configured currency
+- `Prefix`: Number representing the [prefix ID](https://terraria.wiki.gg/wiki/Prefix_IDs) for the item 
+- `Buy Price`: Number representing the cost of the item in the configured currency
+- `Sell Price`: Number representing the price at which the item can be sold back to the shop
 
 ## Example Configuration
 
@@ -180,9 +197,16 @@ This document details the configuration settings for the shop system.
   "Protected by Region": false,
   "Shop Region": "ShopRegion",
   "Shop Items": {
-    "1": 100,
-    "2": 200,
-    "3": 300
+    "4444": {
+      "Prefix": 0,
+      "Buy Price": 1000,
+      "Sell Price": 900
+    },
+    "1": {
+      "Prefix": 15,
+      "Buy Price": 2,
+      "Sell Price": 1
+    },
   }
 }
 ```
@@ -394,6 +418,16 @@ This document details the configuration settings for the database system.
 | Default | "sqlite" |
 | Valid Values | "sqlite", "mysql" |
 
+### Auto Save Interval (Seconds)
+
+| Field | Value |
+|-------|--------|
+| Type | Number |
+| Description | Interval in seconds between automatic saves of the database |
+| Default | 600 |
+| Valid Range | 0- |
+| Example | `"Auto Save Interval (Seconds)": 600` |
+
 ## SQLite Configuration
 
 ### SQLite Database Path
@@ -452,6 +486,7 @@ This document details the configuration settings for the database system.
 ```json
 {
   "Database Type": "sqlite",
+  "Auto Save Interval (Seconds)": 600,
   "SQLite Database Path": "Skynomi.sqlite3",
   "MySqlHost": "localhost:3306",
   "MySqlDbName": "",
@@ -465,6 +500,7 @@ This document details the configuration settings for the database system.
 ```json
 {
   "Database Type": "mysql",
+  "Auto Save Interval (Seconds)": 600,
   "SQLite Database Path": "",
   "MySqlHost": "localhost:3306",
   "MySqlDbName": "skynomi_db",
